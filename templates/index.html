@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Prediction System - AI/ML</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🏥</span>
+                    <h1>Disease Prediction System</h1>
+                </div>
+                <p class="subtitle">AI-Powered Medical Symptom Analysis</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <!-- Left Panel - Symptom Selection -->
+                <section class="symptom-panel">
+                    <div class="panel-header">
+                        <h2>Select Your Symptoms</h2>
+                        <p class="panel-description">Check all symptoms you are experiencing</p>
+                    </div>
+
+                    <div class="symptoms-container" id="symptomsContainer">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            <p>Loading symptoms...</p>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="predictBtn">
+                            <span class="btn-icon">🔍</span>
+                            Predict Disease
+                        </button>
+                        <button class="btn btn-secondary" id="clearBtn">
+                            <span class="btn-icon">🔄</span>
+                            Clear All
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Right Panel - Results -->
+                <section class="results-panel">
+                    <div class="panel-header">
+                        <h2>Prediction Results</h2>
+                        <p class="panel-description">AI-generated medical analysis</p>
+                    </div>
+
+                    <!-- Initial State -->
+                    <div class="results-placeholder" id="resultsPlaceholder">
+                        <div class="placeholder-icon">📋</div>
+                        <p>Select symptoms and click "Predict Disease"</p>
+                        <p class="placeholder-hint">Results will appear here</p>
+                    </div>
+
+                    <!-- Results Display -->
+                    <div class="results-content" id="resultsContent" style="display: none;">
+                        <!-- Primary Prediction -->
+                        <div class="result-card primary">
+                            <div class="result-header">
+                                <h3>Primary Prediction</h3>
+                                <span class="confidence-badge" id="confidenceBadge"></span>
+                            </div>
+                            <div class="disease-name" id="diseaseName"></div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                            <p class="confidence-text" id="confidenceText"></p>
+                        </div>
+
+                        <!-- Top 3 Predictions -->
+                        <div class="result-card">
+                            <h3>Top 3 Possible Diseases</h3>
+                            <div class="predictions-list" id="predictionsList"></div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="result-card">
+                            <h3>📋 Health Recommendations</h3>
+                            <ul class="recommendations-list" id="recommendationsList"></ul>
+                        </div>
+
+                        <!-- Analysis Info -->
+                        <div class="result-card info-card">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Symptoms Analyzed</span>
+                                    <span class="info-value" id="symptomsAnalyzed"></span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Analysis Time</span>
+                                    <span class="info-value" id="analysisTime"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Disclaimer -->
+                        <div class="disclaimer">
+                            <strong>⚠️ Medical Disclaimer:</strong>
+                            <p>This AI prediction is for educational purposes only and should not be used for self-diagnosis. 
+                            Always consult with a qualified healthcare professional for accurate diagnosis and treatment.</p>
+                        </div>
+                    </div>
+
+                    <!-- Error Display -->
+                    <div class="error-message" id="errorMessage" style="display: none;"></div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Disease Prediction System v1.0 | Powered by Machine Learning</p>
+                <p class="footer-note">For educational and research purposes only</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
